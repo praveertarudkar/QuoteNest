@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteNest by Praveer Tarudkar – Unlimited Quotes & Captions</title>
+  <meta name="description" content="QuoteNest – Free unlimited quotes, captions, and media for Instagram creators. All categories, all moods." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== CSS VARIABLES ===================== */
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      /* Dark theme */
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #111118;
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-card-hover: rgba(255,255,255,0.08);
+      --bg-glass: rgba(255,255,255,0.06);
+      --bg-glass-strong: rgba(255,255,255,0.10);
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text-primary: #f0f0f8;
+      --text-secondary: #9090a8;
+      --text-muted: #55556a;
+      --accent: #c084fc;
+      --accent-2: #fb923c;
+      --accent-3: #34d399;
+      --gradient-1: linear-gradient(135deg, #c084fc 0%, #818cf8 50%, #38bdf8 100%);
+      --gradient-2: linear-gradient(135deg, #fb923c 0%, #f472b6 100%);
+      --gradient-3: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
+      --shadow: 0 8px 32px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 40px rgba(192,132,252,0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-lg: 24px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f5f3ff;
+      --bg-secondary: #ede9fe;
+      --bg-card: rgba(255,255,255,0.75);
+      --bg-card-hover: rgba(255,255,255,0.95);
+      --bg-glass: rgba(255,255,255,0.55);
+      --bg-glass-strong: rgba(255,255,255,0.80);
+      --border: rgba(139,92,246,0.15);
+      --border-hover: rgba(139,92,246,0.35);
+      --text-primary: #1e1b2e;
+      --text-secondary: #5b5480;
+      --text-muted: #9d93c1;
+      --accent: #7c3aed;
+      --accent-2: #ea580c;
+      --accent-3: #059669;
+      --shadow: 0 8px 32px rgba(139,92,246,0.12);
+      --shadow-glow: 0 0 40px rgba(139,92,246,0.1);
+    }
+
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+      line-height: 1.6;
+    }
+
+    /* ===================== SCROLLBAR ===================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ===================== NOISE TEXTURE ===================== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ===================== ANIMATED BG ORBS ===================== */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      animation: orbFloat 20s infinite ease-in-out;
+    }
+    .orb-1 { width: 600px; height: 600px; background: #c084fc; top: -200px; left: -200px; animation-delay: 0s; }
+    .orb-2 { width: 500px; height: 500px; background: #38bdf8; bottom: -150px; right: -150px; animation-delay: -7s; }
+    .orb-3 { width: 400px; height: 400px; background: #fb923c; top: 40%; left: 60%; animation-delay: -14s; }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(30px,-40px) scale(1.05); }
+      66% { transform: translate(-20px,30px) scale(0.95); }
+    }
+
+    /* ===================== LAYOUT ===================== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10,10,15,0.7);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s;
+    }
+    [data-theme="light"] .navbar { background: rgba(245,243,255,0.75); }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .logo span { font-style: italic; }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); background: var(--bg-glass); }
+    .nav-links a.active { color: var(--accent); background: rgba(192,132,252,0.1); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .theme-toggle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); transform: rotate(20deg); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      border: none;
+      background: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-secondary);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--accent); background: rgba(192,132,252,0.08); }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(192,132,252,0.1);
+      border: 1px solid rgba(192,132,252,0.25);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '●'; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-title .gradient-text {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title .italic { font-style: italic; }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--gradient-1);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(192,132,252,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(192,132,252,0.4); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--bg-glass);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: heroFloat 6s ease-in-out infinite;
+    }
+    @keyframes heroFloat {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}
+    }
+    .hero-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--gradient-1);
+      opacity: 0.5;
+    }
+    .hero-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-card-quote {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+    .hero-card-author {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .hero-card.small { padding: 16px 20px; }
+    .hero-card.small .hero-card-quote { font-size: 0.875rem; }
+
+    /* ===================== SECTION STYLES ===================== */
+    .section {
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-title .ital { font-style: italic; }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* ===================== SEARCH BAR ===================== */
+    .search-wrapper {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 48px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 16px 50px 16px 50px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(192,132,252,0.12); }
+    .search-clear {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      padding: 4px;
+    }
+    .search-clear.visible { opacity: 1; }
+
+    /* ===================== CATEGORIES ===================== */
+    .categories-section { padding: 80px 0 40px; }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px;
+    }
+    .category-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 20px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--font-body);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+    }
+    .category-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(192,132,252,0.08);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+    .category-btn.active {
+      background: rgba(192,132,252,0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+    .category-btn .emoji { font-size: 1.6rem; }
+
+    /* ===================== QUOTES GRID ===================== */
+    .quotes-section { padding: 40px 0 80px; }
+    .quotes-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .quotes-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .quotes-count span { color: var(--accent); font-weight: 700; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm.accent { background: var(--gradient-1); color: white; border: none; }
+    .btn-sm.accent:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(192,132,252,0.3); }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: cardIn 0.4s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .quote-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .quote-card:hover::before { opacity: 1; }
+    .cat-nature::before { background: linear-gradient(90deg, #34d399, #38bdf8); }
+    .cat-motivation::before { background: linear-gradient(90deg, #fb923c, #fbbf24); }
+    .cat-sigma::before { background: linear-gradient(90deg, #94a3b8, #cbd5e1); }
+    .cat-gangster::before { background: linear-gradient(90deg, #111, #374151); }
+    .cat-love::before { background: linear-gradient(90deg, #f472b6, #fb7185); }
+    .cat-sad::before { background: linear-gradient(90deg, #818cf8, #a5b4fc); }
+    .cat-success::before { background: linear-gradient(90deg, #fbbf24, #34d399); }
+    .cat-friendship::before { background: linear-gradient(90deg, #fb923c, #f472b6); }
+    .cat-attitude::before { background: linear-gradient(90deg, #ef4444, #fb923c); }
+    .cat-study::before { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .quote-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: var(--bg-glass-strong);
+      color: var(--text-muted);
+    }
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-primary);
+      flex: 1;
+      position: relative;
+      padding-left: 16px;
+    }
+    .quote-text::before {
+      content: '"';
+      position: absolute;
+      left: 0;
+      top: -4px;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.4;
+      font-style: normal;
+    }
+    .quote-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .action-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .action-btn.copy-btn:hover { color: var(--accent-3); border-color: var(--accent-3); }
+    .action-btn.fav-btn.saved { color: #fb7185; border-color: #fb7185; }
+    .action-btn.wa-btn:hover { color: #25D366; border-color: #25D366; }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      color: var(--text-muted);
+    }
+    .no-results .emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
+    .no-results p { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; }
+
+    /* ===================== CAPTION GENERATOR ===================== */
+    .caption-section { padding: 80px 0; }
+    .caption-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+    .caption-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-1);
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .caption-select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .styled-select {
+      padding: 12px 16px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239090a8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .styled-select:focus { border-color: var(--accent); }
+    .styled-select option { background: var(--bg-secondary); }
+    .caption-output {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      min-height: 100px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      transition: all 0.3s;
+      white-space: pre-wrap;
+    }
+    .caption-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .caption-hashtags {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      line-height: 1.8;
+    }
+
+    /* ===================== MEDIA SECTION ===================== */
+    .media-section { padding: 80px 0; }
+    .media-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    .media-tab-content { display: none; }
+    .media-tab-content.active { display: block; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .gallery-placeholder .big-emoji { font-size: 2.5rem; }
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .video-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+    .video-info { padding: 14px 16px; }
+    .video-title { font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+    .video-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ===================== FAVORITES ===================== */
+    .favorites-section { padding: 80px 0; }
+    .fav-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+    .fav-empty .big-emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
+
+    /* ===================== FOOTER ===================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo { font-size: 1.2rem; margin-bottom: 12px; display: block; }
+    .footer-brand p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 0.875rem; color: var(--text-secondary); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-bottom a { color: var(--accent); text-decoration: none; }
+
+    /* ===================== TOAST ===================== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+      max-width: 300px;
+    }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(20px); } }
+
+    /* ===================== DAILY QUOTE MODAL ===================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-overlay.hidden { display: none; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.85) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .modal-tag::before { content: '✦'; }
+    .modal-quote {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ===================== SECTION NAV TABS ===================== */
+    .page-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px;
+      margin-bottom: 40px;
+      width: fit-content;
+      flex-wrap: wrap;
+    }
+    .page-tab {
+      padding: 9px 20px;
+      border: none;
+      background: none;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .page-tab.active { background: var(--accent); color: white; }
+
+    /* ===================== SECTION VISIBILITY ===================== */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* ===================== GRADIENT DIVIDER ===================== */
+    .grad-divider {
+      width: 60px; height: 3px;
+      background: var(--gradient-1);
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
+      .hero-visual { display: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .caption-select-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .page-tabs { width: 100%; }
+      .page-tab { flex: 1; text-align: center; font-size: 0.78rem; padding: 8px 12px; }
+      .section { padding: 60px 0; }
+      .caption-box { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BG ORBS -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <span class="logo">Quote<span>Nest</span></span>
+    <ul class="nav-links">
+      <li><a href="#" class="active" data-page="home">Home</a></li>
+      <li><a href="#" data-page="quotes">Quotes</a></li>
+      <li><a href="#" data-page="captions">Captions</a></li>
+      <li><a href="#" data-page="media">Media</a></li>
+      <li><a href="#" data-page="favorites">Favorites</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" data-page="home" class="active">🏠 Home</a>
+  <a href="#" data-page="quotes">💬 Quotes</a>
+  <a href="#" data-page="captions">✍️ Captions</a>
+  <a href="#" data-page="media">🎬 Media</a>
+  <a href="#" data-page="favorites">❤️ Favorites</a>
+</div>
+
+<!-- MAIN -->
+<main style="padding-top:64px; position:relative; z-index:1;">
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page-section active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-badge">✦ Free Forever · No Signup</div>
+            <h1 class="hero-title">
+              Unlimited <span class="gradient-text italic">Quotes</span><br/>
+              for Every Mood &amp; Moment
+            </h1>
+            <p class="hero-desc">
+              500+ hand-curated quotes across 10 categories. Copy, share, and caption instantly.
+              Built for creators, dreamers, and storytellers.
+            </p>
+            <div class="hero-cta">
+              <button class="btn-primary" onclick="navigateTo('quotes')">
+                🔥 Explore Quotes
+              </button>
+              <button class="btn-secondary" onclick="navigateTo('captions')">
+                ✍️ Generate Captions
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-num">500+</span>
+                <span class="stat-label">Quotes</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">10</span>
+                <span class="stat-label">Categories</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Free</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="hero-card-label">✦ Today's Pick · Motivation</div>
+              <div class="hero-card-quote">"The secret of getting ahead is getting started. Don't wait for the perfect moment — take the moment and make it perfect."</div>
+              <div class="hero-card-author">— Mark Twain</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="hero-card small">
+                <div class="hero-card-label">🌿 Nature</div>
+                <div class="hero-card-quote">"In every walk with nature, one receives far more than they seek."</div>
+              </div>
+              <div class="hero-card small">
+                <div class="hero-card-label">🗿 Sigma</div>
+                <div class="hero-card-quote">"The loudest one in the room is the weakest one in the room."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE CHIPS -->
+    <section style="padding:0 0 80px; position:relative;z-index:1;">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">
+          <div class="hero-card small" style="cursor:pointer;" onclick="navigateTo('quotes')">
+            <div style="font-size:1.5rem;margin-bottom:8px;">💬</div>
+            <div style="font-weight:700;margin-bottom:4px;">Quote Browser</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">Filter by mood & category</div>
+          </div>
+          <div class="hero-card small" style="cursor:pointer;" onclick="navigateTo('captions')">
+            <div style="font-size:1.5rem;margin-bottom:8px;">✍️</div>
+            <div style="font-weight:700;margin-bottom:4px;">Caption Generator</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">Instant Instagram captions</div>
+          </div>
+          <div class="hero-card small" style="cursor:pointer;" onclick="navigateTo('media')">
+            <div style="font-size:1.5rem;margin-bottom:8px;">🎬</div>
+            <div style="font-weight:700;margin-bottom:4px;">Media Library</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">Wallpapers & motivation videos</div>
+          </div>
+          <div class="hero-card small" style="cursor:pointer;" onclick="navigateTo('favorites')">
+            <div style="font-size:1.5rem;margin-bottom:8px;">❤️</div>
+            <div style="font-weight:700;margin-bottom:4px;">Saved Quotes</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">Your personal collection</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== QUOTES PAGE ===== -->
+  <div class="page-section" id="page-quotes">
+    <section class="section">
+      <div class="container">
+        <div class="section-label">✦ Quote Browser</div>
+        <h2 class="section-title">Find Your <span class="ital">Perfect</span> Quote</h2>
+        <div class="grad-divider"></div>
+
+        <!-- Search -->
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search quotes by keyword..." />
+          <button class="search-clear" id="searchClear">✕</button>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-grid" id="categoryGrid">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Quotes Toolbar -->
+        <div class="quotes-toolbar" style="margin-top:40px;">
+          <div class="quotes-count">Showing <span id="quoteCount">0</span> quotes</div>
+          <div class="toolbar-actions">
+            <button class="btn-sm accent" id="randomBtn">🎲 Random Quote</button>
+            <button class="btn-sm" id="clearFilterBtn">Clear Filter</button>
+          </div>
+        </div>
+
+        <!-- Quotes Grid -->
+        <div class="quotes-grid" id="quotesGrid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== CAPTIONS PAGE ===== -->
+  <div class="page-section" id="page-captions">
+    <section class="caption-section">
+      <div class="container">
+        <div class="section-label">✦ Caption Studio</div>
+        <h2 class="section-title">Instagram-Ready <span class="ital">Captions</span></h2>
+        <div class="grad-divider"></div>
+        <p class="section-desc">Generate the perfect caption for your next post. Select your mood and style.</p>
+
+        <div class="caption-box">
+          <div class="caption-select-row">
+            <select class="styled-select" id="captionCategory">
+              <option value="">Select Category</option>
+              <option value="nature">🌿 Nature</option>
+              <option value="motivation">💪 Motivation</option>
+              <option value="sigma">🗿 Sigma</option>
+              <option value="gangster">😎 Gangster</option>
+              <option value="love">❤️ Love</option>
+              <option value="sad">😔 Sad</option>
+              <option value="success">🚀 Success</option>
+              <option value="friendship">🤝 Friendship</option>
+              <option value="attitude">🔥 Attitude</option>
+              <option value="study">📚 Study</option>
+            </select>
+            <select class="styled-select" id="captionStyle">
+              <option value="short">Short & Punchy</option>
+              <option value="poetic">Poetic</option>
+              <option value="funny">Funny</option>
+              <option value="deep">Deep & Meaningful</option>
+            </select>
+          </div>
+          <div class="caption-output" id="captionOutput">Select a category above and hit Generate ✨</div>
+          <div class="caption-hashtags" id="captionHashtags"></div>
+          <div class="caption-actions" style="margin-top:16px;">
+            <button class="btn-primary" id="generateCaption">✨ Generate</button>
+            <button class="btn-sm" id="copyCaption">📋 Copy Caption</button>
+            <button class="btn-sm" id="copyWithHashtags">🔖 Copy with Tags</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== MEDIA PAGE ===== -->
+  <div class="page-section" id="page-media">
+    <section class="media-section">
+      <div class="container">
+        <div class="section-label">✦ Media Library</div>
+        <h2 class="section-title">Wallpapers &amp; <span class="ital">Videos</span></h2>
+        <div class="grad-divider"></div>
+
+        <div class="media-tabs">
+          <button class="tab-btn active" data-tab="gallery">🖼️ Gallery</button>
+          <button class="tab-btn" data-tab="videos">▶️ Videos</button>
+        </div>
+
+        <div class="media-tab-content active" id="tab-gallery">
+          <div class="gallery-grid" id="galleryGrid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <div class="media-tab-content" id="tab-videos">
+          <div class="video-grid" id="videoGrid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== FAVORITES PAGE ===== -->
+  <div class="page-section" id="page-favorites">
+    <section class="favorites-section">
+      <div class="container">
+        <div class="section-label">✦ Your Collection</div>
+        <h2 class="section-title">Saved <span class="ital">Quotes</span></h2>
+        <div class="grad-divider"></div>
+        <div class="quotes-toolbar">
+          <div class="quotes-count">Saved: <span id="favCount">0</span> quotes</div>
+          <button class="btn-sm" id="clearFavsBtn">🗑️ Clear All</button>
+        </div>
+        <div class="quotes-grid" id="favsGrid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" style="position:relative;z-index:1;">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">Quote<span>Nest</span></span>
+        <p>A premium quotes & captions platform for Instagram creators. 500+ quotes. 10 categories. Zero cost.</p>
+        <p style="margin-top:10px;font-size:0.8rem;color:var(--text-muted);">Built with ❤️ by Praveer Tarudkar</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="quotes">Quotes</a>
+        <a href="#" data-page="captions">Captions</a>
+        <a href="#" data-page="media">Media</a>
+        <a href="#" data-page="favorites">Favorites</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#" onclick="navigateTo('quotes');filterByCategory('motivation')">💪 Motivation</a>
+        <a href="#" onclick="navigateTo('quotes');filterByCategory('love')">❤️ Love</a>
+        <a href="#" onclick="navigateTo('quotes');filterByCategory('sigma')">🗿 Sigma</a>
+        <a href="#" onclick="navigateTo('quotes');filterByCategory('success')">🚀 Success</a>
+        <a href="#" onclick="navigateTo('quotes');filterByCategory('nature')">🌿 Nature</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 QuoteNest by Praveer Tarudkar. All rights reserved.</p>
+      <p>Made with passion for creators worldwide 🌏</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- DAILY QUOTE MODAL -->
+<div class="modal-overlay" id="dailyModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-tag">Daily Quote · <span id="modalDate"></span></div>
+    <div class="modal-quote" id="modalQuote"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="modalCopy">📋 Copy Quote</button>
+      <button class="btn-secondary" id="modalShare">📲 Share</button>
+      <button class="btn-secondary" onclick="document.getElementById('dailyModal').classList.add('hidden')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+//  DATA
+// ================================================================
+const CATEGORIES = [
+  { key:'nature',     emoji:'🌿', label:'Nature' },
+  { key:'motivation', emoji:'💪', label:'Motivation' },
+  { key:'sigma',      emoji:'🗿', label:'Sigma' },
+  { key:'gangster',   emoji:'😎', label:'Gangster' },
+  { key:'love',       emoji:'❤️', label:'Love' },
+  { key:'sad',        emoji:'😔', label:'Sad' },
+  { key:'success',    emoji:'🚀', label:'Success' },
+  { key:'friendship', emoji:'🤝', label:'Friendship' },
+  { key:'attitude',   emoji:'🔥', label:'Attitude' },
+  { key:'study',      emoji:'📚', label:'Study' },
+];
+
+const QUOTES = {
+  nature: [
+    "In every walk with nature, one receives far more than one seeks.",
+    "The Earth laughs in flowers.",
+    "Nature always wears the colors of the spirit.",
+    "Look deep into nature, and then you will understand everything better.",
+    "Adopt the pace of nature: her secret is patience.",
+    "The clearest way into the Universe is through a forest wilderness.",
+    "Not all those who wander are lost.",
+    "Going to the mountains is going home.",
+    "The poetry of the earth is never dead.",
+    "One touch of nature makes the whole world kin.",
+    "Nature does not hurry, yet everything is accomplished.",
+    "In nature, nothing is perfect and everything is perfect.",
+    "Trees are poems the earth writes upon the sky.",
+    "The sun is a daily reminder that we too can rise again.",
+    "Let nature be your teacher.",
+    "Every sunset is an opportunity to reset.",
+    "The sound of rain needs no translation.",
+    "Earth and sky, woods and fields — this is where I breathe.",
+    "Wilderness is not a luxury but a necessity of the human spirit.",
+    "The ocean stirs the heart, inspires the imagination, and brings eternal joy to the soul.",
+    "Find me under the stars, where the silence speaks loudest.",
+    "Rivers know: there is no hurry. We shall get there someday.",
+    "A walk in nature walks the soul back home.",
+    "Sunshine is the best medicine.",
+    "Mountains are the beginning and end of all natural scenery.",
+  ],
+  motivation: [
+    "The secret of getting ahead is getting started.",
+    "It always seems impossible until it's done.",
+    "Don't watch the clock; do what it does. Keep going.",
+    "Believe you can and you're halfway there.",
+    "The harder you work for something, the greater you'll feel when you achieve it.",
+    "Push yourself, because no one else is going to do it for you.",
+    "Great things never came from comfort zones.",
+    "Success doesn't just find you. You have to go out and get it.",
+    "Dream it. Wish it. Do it.",
+    "The key to success is to focus on goals, not obstacles.",
+    "Wake up with determination. Go to bed with satisfaction.",
+    "Little things make big days.",
+    "It's going to be hard, but hard is not impossible.",
+    "Don't stop when you're tired. Stop when you're done.",
+    "The difference between ordinary and extraordinary is that little extra.",
+    "You don't have to be great to start, but you have to start to be great.",
+    "Act as if what you do makes a difference. It does.",
+    "Opportunities don't happen. You create them.",
+    "Do something today that your future self will thank you for.",
+    "Stay focused and never give up.",
+    "The only limit to our realization of tomorrow is our doubts of today.",
+    "You are stronger than you think.",
+    "Hard work beats talent when talent doesn't work hard.",
+    "Be so good they can't ignore you.",
+    "Success is not for the lazy.",
+  ],
+  sigma: [
+    "The loudest one in the room is the weakest one in the room.",
+    "Don't explain yourself. Your friends don't need it and your enemies won't believe it.",
+    "Silence is the best response to a fool.",
+    "Move in silence. Only speak when it's time to say checkmate.",
+    "A wolf doesn't lose sleep over the opinion of sheep.",
+    "Success is the best revenge. Let your results speak.",
+    "I don't compete. I dominate.",
+    "Real power is never loud.",
+    "I'm not antisocial. I'm selectively social. There's a difference.",
+    "Learn to sit back and observe. Not everything needs a reaction.",
+    "If they don't know you personally, don't take it personally.",
+    "Discipline is choosing between what you want now and what you want most.",
+    "Stop telling people your plans. Show them your results.",
+    "I walk alone. Not because I have to, but because I choose to.",
+    "The sigma doesn't seek validation. He creates it.",
+    "Detachment is not that you should own nothing, but that nothing should own you.",
+    "Respect is earned in silence, not in noise.",
+    "My vibe attracts my tribe. And right now, I prefer solitude.",
+    "You either evolve or you dissolve.",
+    "Stay low, focus, work, achieve, then repeat.",
+    "The grind never stops. The excuses do.",
+    "Confidence isn't walking into a room thinking you're better than everyone. It's walking in not needing to compare at all.",
+    "The lone wolf always leads the pack eventually.",
+    "Peak performance requires peak isolation.",
+    "I don't look back unless it's a good view.",
+  ],
+  gangster: [
+    "It's not personal. It's strictly business.",
+    "Keep your friends close, but your enemies closer.",
+    "Every empire must fall — build yours on loyalty.",
+    "Work in silence. Let your success make the noise.",
+    "Real ones don't beg for respect. They demand it.",
+    "The streets didn't make me. I made the streets.",
+    "I didn't come this far to only come this far.",
+    "Loyalty is everything. Everything else is negotiable.",
+    "Don't confuse my silence for weakness.",
+    "When they go low, we go lower. Then we rise.",
+    "I got trust issues because people got lying habits.",
+    "Only the strong survive in a world built against you.",
+    "Built different. Coded different.",
+    "I don't walk with crowds. I walk my own lane.",
+    "Real kings build empires, not cliques.",
+    "I never lose. I either win or I learn.",
+    "Money talks. Everything else walks.",
+    "If you want loyalty, buy a dog.",
+    "Dream big. Hustle harder. Trust no one.",
+    "Born to stand out, not to fit in.",
+    "The game respects the real.",
+    "Never fold under pressure. Diamonds don't.",
+    "My moves are calculated, my patience unlimited.",
+    "I move in silence because actions speak louder.",
+    "They didn't believe in me. Now they need me.",
+  ],
+  love: [
+    "In your arms is right where I belong.",
+    "Every love story is beautiful, but ours is my favorite.",
+    "You are my today and all of my tomorrows.",
+    "I fell in love the way you fall asleep: slowly, and then all at once.",
+    "You make ordinary moments feel extraordinary.",
+    "Love is not about how many days, months, or years you've been together. It's about how much you love each other every day.",
+    "My favorite place in the world is next to you.",
+    "I saw that you were perfect and so I loved you. Then I saw that you were not perfect and I loved you even more.",
+    "You had me at hello.",
+    "In a world full of temporary things, you are a perpetual feeling.",
+    "Love isn't something you find. Love is something that finds you.",
+    "With you, every day feels like a first day.",
+    "You are the poem I never knew how to write.",
+    "I love you without knowing how, or when, or from where.",
+    "Being deeply loved by someone gives you strength while loving someone deeply gives you courage.",
+    "Whatever our souls are made of, yours and mine are the same.",
+    "I am yours. Don't give myself back to me.",
+    "To love and be loved is to feel the sun from both sides.",
+    "Love is a language the heart speaks even in silence.",
+    "You are everything I didn't know I needed.",
+    "My heart is and always will be yours.",
+    "You are the reason I believe in love.",
+    "Love is not what you say. Love is what you do.",
+    "A life without love is like a year without summer.",
+    "The best thing to hold onto in life is each other.",
+  ],
+  sad: [
+    "Some days are just hard. And that's okay.",
+    "Behind every smile, there's a story you'll never understand.",
+    "It hurts because it mattered.",
+    "Tears are words the heart can't express.",
+    "Sometimes you have to stand alone to prove you can still stand.",
+    "Pain is inevitable. Suffering is optional.",
+    "You can't heal what you never acknowledge.",
+    "The worst kind of pain is when you're smiling just to stop the tears from falling.",
+    "Sometimes the people who are always there for everyone else need someone too.",
+    "Missing someone is your heart's way of reminding you how much they meant.",
+    "Not all wounds are visible.",
+    "It's okay to fall apart. You're not made of stone.",
+    "I'm not okay, but I'll be okay. Eventually.",
+    "The loneliest moment in someone's life is when they are watching their whole world fall apart.",
+    "Sometimes crying is the only way your eyes can speak when your mouth can't explain.",
+    "Heavy hearts, like heavy clouds in the sky, are best relieved by the letting of a little water.",
+    "You can't always control who walks into your life, but you can control which window you throw them out of.",
+    "Sadness gives depth. Happiness gives height. Both are necessary.",
+    "The soul would have no rainbow if the eyes had no tears.",
+    "Even the darkest night will end and the sun will rise.",
+    "Sometimes you have to smile through the pain, laugh through the tears.",
+    "People cry not because they're weak, but because they've been strong for too long.",
+    "A broken heart is just the growing pains necessary so that you can love more completely.",
+    "The prettiest eyes have cried the most tears.",
+    "Let yourself feel. You deserve to grieve what was lost.",
+  ],
+  success: [
+    "Success is not final; failure is not fatal. It is the courage to continue that counts.",
+    "The road to success and the road to failure are almost exactly the same.",
+    "Success usually comes to those who are too busy to be looking for it.",
+    "Don't be afraid to give up the good to go for the great.",
+    "I find that the harder I work, the more luck I seem to have.",
+    "Success is walking from failure to failure with no loss of enthusiasm.",
+    "I never dreamed about success. I worked for it.",
+    "The only place where success comes before work is in the dictionary.",
+    "Don't let the fear of losing be greater than the excitement of winning.",
+    "Success is the sum of small efforts repeated day in and day out.",
+    "If you really look closely, most overnight successes took a long time.",
+    "The difference between who you are and who you want to be is what you do.",
+    "Successful people do what unsuccessful people are not willing to do.",
+    "Your time is limited, so don't waste it living someone else's life.",
+    "I didn't fail the test. I just found 100 ways to do it wrong.",
+    "Success is not in never failing, but in rising every time you fall.",
+    "Don't count the days. Make the days count.",
+    "The secret of success is consistency of purpose.",
+    "Formal education will make you a living; self-education will make you a fortune.",
+    "Don't wish it were easier. Wish you were better.",
+    "He who is not courageous enough to take risks will accomplish nothing in life.",
+    "Success doesn't come to you, you go to it.",
+    "Opportunities are usually disguised as hard work, so most people don't recognize them.",
+    "Hustle in silence and let your success make the noise.",
+    "One day or day one. You decide.",
+  ],
+  friendship: [
+    "A friend is someone who knows all about you and still loves you.",
+    "Friendship is the only cement that will ever hold the world together.",
+    "True friendship comes when the silence between two people is comfortable.",
+    "Good friends are like stars. You don't always see them, but you know they're always there.",
+    "A real friend is one who walks in when the rest of the world walks out.",
+    "Friends are the family we choose for ourselves.",
+    "Friendship is born at the moment when one person says to another: 'What! You too?'",
+    "A friend is what the heart needs all the time.",
+    "Side by side or miles apart, real friends are always close to the heart.",
+    "The most beautiful discovery true friends make is that they can grow separately without growing apart.",
+    "Real friendship is when your friend comes over to your house and then you both just take a nap.",
+    "A good friend knows all your best stories. A best friend has lived them with you.",
+    "Friends are the siblings God never gave us.",
+    "Friendship is not about whom you've known the longest, but about who came and never left your side.",
+    "Lots of people want to ride with you in the limo, but what you want is someone who will take the bus with you when the limo breaks down.",
+    "A friend is one that knows you as you are, understands where you have been, accepts what you have become, and still gently allows you to grow.",
+    "Friendship improves happiness and abates misery by the doubling of our joy and the dividing of our grief.",
+    "Distance means so little when someone means so much.",
+    "A sweet friendship refreshes the soul.",
+    "In the cookie of life, friends are the chocolate chips.",
+    "You can always tell a real friend: when you've made a fool of yourself, they don't feel you've done a permanent job.",
+    "True friends stab you in the front.",
+    "Friendship is the purest love.",
+    "There are no strangers here; only friends you haven't yet met.",
+    "No road is long with good company.",
+  ],
+  attitude: [
+    "I don't have an attitude problem. You have a perception problem.",
+    "I'm not for everyone. And that's fine.",
+    "My attitude depends on who you are.",
+    "I walk like I pay the rent everywhere I go.",
+    "If you don't like me, remember: it's mind over matter. I don't mind and you don't matter.",
+    "Be yourself. Everyone else is already taken.",
+    "I'm not the kind of person who tries to be cool or trendy. I'm definitely an individual.",
+    "Some people are meant to be in your life for a season, not a lifetime.",
+    "I don't need your approval to be me.",
+    "I'm a vibe you won't find anywhere else.",
+    "I don't have an attitude. I have standards.",
+    "Love me or hate me. Either way, you're thinking about me.",
+    "Be savage, not average.",
+    "I'm not perfect, but I'm original.",
+    "I'm the exception to every rule.",
+    "I'm too busy working on my own grass to notice if yours is greener.",
+    "Stand for what is right even if you stand alone.",
+    "I may not be there yet, but I'm closer than I was yesterday.",
+    "Too glam to give a damn.",
+    "My circle is small because I'm into quality, not quantity.",
+    "Never apologize for having high standards.",
+    "Know your worth. Then add tax.",
+    "I'd agree with you, but then we'd both be wrong.",
+    "Normal is an illusion. What's normal for the spider is chaos for the fly.",
+    "I'm not weird. I'm limited edition.",
+  ],
+  study: [
+    "An investment in knowledge pays the best interest.",
+    "Education is the most powerful weapon you can use to change the world.",
+    "The beautiful thing about learning is that no one can take it away from you.",
+    "Study hard. Dream bigger.",
+    "The more that you read, the more things you will know.",
+    "Learning never exhausts the mind. It nourishes it.",
+    "Education is not preparation for life; education is life itself.",
+    "The expert in anything was once a beginner.",
+    "Don't let what you cannot do interfere with what you can do.",
+    "You don't have to be perfect to be amazing.",
+    "Strive for progress, not perfection.",
+    "Every student can learn, just not on the same day, or the same way.",
+    "The capacity to learn is a gift; the ability to learn is a skill; the willingness to learn is a choice.",
+    "Success is the result of preparation, hard work, and learning from failure.",
+    "Develop a passion for learning. If you do, you will never cease to grow.",
+    "Education is the key to unlock the golden door of freedom.",
+    "Reading is to the mind what exercise is to the body.",
+    "Live as if you were to die tomorrow. Learn as if you were to live forever.",
+    "The roots of education are bitter, but the fruit is sweet.",
+    "You learn more from failure than from success. Don't let it stop you.",
+    "Hard work and consistency beat talent every time.",
+    "The mind is not a vessel to be filled, but a fire to be kindled.",
+    "Study not to know more, but to know better.",
+    "Curiosity is the engine of achievement.",
+    "Your grades don't define your intelligence and your age doesn't define your maturity.",
+  ],
+};
+
+const CAPTIONS = {
+  nature: {
+    short: [
+      "Earth vibes only 🌿",
+      "Let nature do the talking 🍃",
+      "Lost in the right direction 🌲",
+      "Chasing sunsets, not people 🌅",
+      "Nature is the best filter 🌸",
+      "Where the wifi is weak, the connection is strong 🌿",
+    ],
+    poetic: [
+      "Barefoot on the earth, head in the clouds, heart somewhere in between 🌿",
+      "Every petal carries a poem the world has yet to read 🌸",
+      "The trees whispered secrets to my soul and I finally listened 🌲",
+      "In the garden of the universe, I am a wildflower refusing to be tamed 🌻",
+    ],
+    funny: [
+      "I'm outdoors! Someone call a doctor 🌿",
+      "Vitamin N: Nature's therapy. Also, no signal 📵🌲",
+      "Went outside. There were plants. 10/10 would recommend 🌱",
+    ],
+    deep: [
+      "Nature doesn't rush, and yet everything is accomplished. Maybe I should take notes 🌿",
+      "Standing in the middle of nowhere, I found the center of everything 🌲",
+    ],
+  },
+  motivation: {
+    short: [
+      "No days off 💪",
+      "Grind season 🔥",
+      "It starts with one step 👟",
+      "Do it scared. Do it anyway 💪",
+      "Progress over perfection ✨",
+    ],
+    poetic: [
+      "Every sunrise is an invitation to rewrite the story of who you are 🌅",
+      "You are both the sculptor and the clay — chisel wisely 💪",
+      "Even slow progress is light years ahead of standing still ✨",
+    ],
+    funny: [
+      "Me: I'll start Monday. Also me on Monday: next Monday 😅",
+      "Working on myself. Please hold. 🔧",
+    ],
+    deep: [
+      "The version of you that gives up will never meet the version of you that could have made it 🔥",
+      "Your future self is watching through memories you're making right now 💪",
+    ],
+  },
+  sigma: {
+    short: [
+      "Speak less. Achieve more 🗿",
+      "Alone but never lonely 🐺",
+      "My silence is not weakness 🗿",
+      "I move different 🌑",
+      "No validation needed 🗿",
+    ],
+    poetic: [
+      "The lone wolf howls at a moon that doesn't require an audience 🐺",
+      "My path was carved by discipline, not direction 🗿",
+    ],
+    funny: [
+      "I'm not ignoring you, I'm just focused on things that matter 🗿",
+      "Social battery: 2%. Do not disturb.",
+    ],
+    deep: [
+      "The man who needs no crowd to feel powerful is the most powerful man in the room 🗿",
+      "You don't need to explain your journey to those who weren't there for the departure 🌑",
+    ],
+  },
+  gangster: {
+    short: [
+      "Loyalty over everything 💯",
+      "Built different. Period 😎",
+      "Chase the bag, not clout 💰",
+      "Real ones know 😎",
+    ],
+    poetic: [
+      "From the ashes of every setback, I built an empire they said was impossible 😎",
+    ],
+    funny: [
+      "Me: I'm on a diet. Also me at 3am 😎",
+    ],
+    deep: [
+      "In a world that tried to define me, I redefined the world 😎",
+    ],
+  },
+  love: {
+    short: [
+      "You + Me = Everything ❤️",
+      "Falling daily 💕",
+      "Home is wherever you are ❤️",
+      "My favorite person 💞",
+    ],
+    poetic: [
+      "In the chaos of a million heartbeats, yours is the only rhythm I need ❤️",
+      "Love is not a feeling, it's a choice I make every single morning when I wake up next to you 💕",
+    ],
+    funny: [
+      "I'm officially a simp and I accept the consequences ❤️",
+      "Can't be sad when I'm this loved 💞",
+    ],
+    deep: [
+      "Some souls collide not by accident, but because the universe ran out of ways to keep them apart ❤️",
+    ],
+  },
+  sad: [
+    "Healing is not linear 😔",
+    "Some goodbyes don't come with warnings 🌧️",
+    "Rain on the inside, sunshine for everyone else 😔",
+    "I've been okay. I think. 🌑",
+    "Growth disguised as pain 🌧️",
+  ],
+  success: {
+    short: [
+      "They'll understand when I make it 🚀",
+      "Grinding in silence 🏆",
+      "Watch me work 🚀",
+      "Built from the bottom 💎",
+    ],
+    poetic: [
+      "My success is a language spoken only in results 🚀",
+      "The diamonds that sparkle most were under the most pressure 💎",
+    ],
+    funny: [
+      "Me explaining to my mom why I turned down a job to bet on myself 😅🚀",
+    ],
+    deep: [
+      "The person you become on the way to success is worth more than the success itself 🚀",
+    ],
+  },
+  friendship: {
+    short: [
+      "My kind of people 🤝",
+      "Chaos with the right people 😂",
+      "No group like this group 🤝",
+      "Found family vibes 💛",
+    ],
+    poetic: [
+      "We didn't meet by accident. The universe needed to put certain souls together 🤝",
+    ],
+    funny: [
+      "My friends are the reason I'm still sane. Also the reason I'm not 😂",
+    ],
+    deep: [
+      "Real friendships don't fade with distance. They survive on memory, growth, and love 🤝",
+    ],
+  },
+  attitude: {
+    short: [
+      "Not for everyone. That's fine 🔥",
+      "Unbothered. Moisturized. Thriving 🌟",
+      "I don't compete, I dominate 🔥",
+      "Limited edition. No reprints 💫",
+    ],
+    poetic: [
+      "I was born with fire in my soul and poetry in my bones 🔥",
+    ],
+    funny: [
+      "My attitude is sponsored by coffee, chaos, and pure audacity ☕🔥",
+    ],
+    deep: [
+      "I don't rise to everyone's level of expectation. I set my own altitude 🔥",
+    ],
+  },
+  study: {
+    short: [
+      "Grind now, shine later 📚",
+      "Coffee + books = life 📚",
+      "Late nights, big dreams 🌙",
+      "Knowledge is the real flex 📖",
+    ],
+    poetic: [
+      "Every page I turn is a step toward the version of me the world hasn't met yet 📚",
+    ],
+    funny: [
+      "Started studying. Got hungry. Now I'm watching cooking videos at 2am 📚😅",
+    ],
+    deep: [
+      "The most rebellious thing you can do in a world of distraction is to focus 📚",
+    ],
+  },
+};
+
+const HASHTAGS = {
+  nature: "#nature #naturelover #earthvibes #outdoors #naturalbeauty #greenlife #wilderness #travelgram #sunsetvibes #peaceful",
+  motivation: "#motivation #hustle #grind #mindset #neverquit #success #dailymotivation #inspired #goalgetter #workhardplayhard",
+  sigma: "#sigma #sigmamindset #sigma grindset #alonewolf #discipline #introverted #selfdevelopment #solitude #realtalk",
+  gangster: "#loyalty #realones #streetwisdom #bossmindset #chasegoals #hustlehard #onlythereall #grind #nodaysoff",
+  love: "#love #couplegoals #truelove #lovelife #soulmate #heartfelt #romance #relationship #mylove #inlove",
+  sad: "#feelingdown #sadvibes #healing #mentalhealth #emotions #overthinking #healing journey #itsoktonotbeok",
+  success: "#success #entrepreneur #ambition #wealthy mindset #winning #successmindset #motivated #blessed #grind #buildempire",
+  friendship: "#friendship #bestfriends #squadgoals #friendsforever #loyalfriends #bff #memories #family #goodtimes",
+  attitude: "#attitude #unbothered #queen #savage #selflove #confidence #vibes #limitededition #boss #iconic",
+  study: "#study #studymotivation #student #learning #education #studygrind #bookworm #brainpower #studyhard #focus",
+};
+
+const GALLERY = [
+  { label:"Misty Forest", gradient:"linear-gradient(135deg,#134e5e,#71b280)", emoji:"🌲" },
+  { label:"Golden Sunrise", gradient:"linear-gradient(135deg,#f7971e,#ffd200)", emoji:"🌅" },
+  { label:"Ocean Calm", gradient:"linear-gradient(135deg,#1a1a2e,#16213e,#0f3460,#533483)", emoji:"🌊" },
+  { label:"Pink Blossom", gradient:"linear-gradient(135deg,#f953c6,#b91d73)", emoji:"🌸" },
+  { label:"Mountain Peak", gradient:"linear-gradient(135deg,#2c3e50,#4ca1af)", emoji:"🏔️" },
+  { label:"Night Sky", gradient:"linear-gradient(135deg,#0f0c29,#302b63,#24243e)", emoji:"🌙" },
+  { label:"Desert Gold", gradient:"linear-gradient(135deg,#f4791f,#659999)", emoji:"🏜️" },
+  { label:"Aurora Borealis", gradient:"linear-gradient(135deg,#00c6ff,#0072ff)", emoji:"✨" },
+  { label:"Lavender Fields", gradient:"linear-gradient(135deg,#834d9b,#d04ed6)", emoji:"💜" },
+  { label:"Rainy Day", gradient:"linear-gradient(135deg,#373b44,#4286f4)", emoji:"🌧️" },
+  { label:"Autumn Leaves", gradient:"linear-gradient(135deg,#d38312,#a83279)", emoji:"🍂" },
+  { label:"Tropical Vibes", gradient:"linear-gradient(135deg,#11998e,#38ef7d)", emoji:"🌴" },
+];
+
+const VIDEOS = [
+  { id:"inpjSFuPQa0", title:"Greatest Motivational Speech", sub:"Les Brown · 10M+ views" },
+  { id:"ZXsQAXx_ao0", title:"Why You Should Work Hard", sub:"Gary Vee · 8M+ views" },
+  { id:"V80-gPkpH6M", title:"Success is Not an Accident", sub:"Will Smith · 15M+ views" },
+  { id:"lsSC2vx7zFQ", title:"Before You Quit — Watch This", sub:"Motivational · 5M+ views" },
+  { id:"qCMtMiWpuTc", title:"Calm Your Mind — Nature Sounds", sub:"4K Nature · 12M+ views" },
+  { id:"hHW1oY26kxQ", title:"Lofi Study Music — Focus", sub:"ChillHop · 20M+ views" },
+];
+
+// ================================================================
+//  STATE
+// ================================================================
+let currentCategory = 'all';
+let searchQuery = '';
+let favorites = JSON.parse(localStorage.getItem('qn_favorites') || '[]');
+let currentPage = 'home';
+
+// ================================================================
+//  INIT
+// ================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  buildCategoryGrid();
+  buildQuotesGrid();
+  buildGallery();
+  buildVideos();
+  buildFavs();
+  showDailyQuote();
+  setupEventListeners();
+});
+
+// ================================================================
+//  NAVIGATION
+// ================================================================
+function navigateTo(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  currentPage = page;
+  document.getElementById('mobileMenu').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'favorites') buildFavs();
+}
+
+// ================================================================
+//  CATEGORY GRID
+// ================================================================
+function buildCategoryGrid() {
+  const grid = document.getElementById('categoryGrid');
+  const allBtn = `<button class="category-btn active" data-cat="all">
+    <span class="emoji">✦</span><span>All</span>
+  </button>`;
+  grid.innerHTML = allBtn + CATEGORIES.map(c =>
+    `<button class="category-btn" data-cat="${c.key}">
+      <span class="emoji">${c.emoji}</span><span>${c.label}</span>
+    </button>`
+  ).join('');
+
+  grid.querySelectorAll('.category-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      grid.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.dataset.cat;
+      buildQuotesGrid();
+    });
+  });
+}
+
+function filterByCategory(cat) {
+  const grid = document.getElementById('categoryGrid');
+  if (!grid) return;
+  grid.querySelectorAll('.category-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  currentCategory = cat;
+  buildQuotesGrid();
+}
+
+// ================================================================
+//  QUOTES GRID
+// ================================================================
+function getAllQuotes() {
+  let all = [];
+  Object.entries(QUOTES).forEach(([cat, arr]) => {
+    arr.forEach(q => all.push({ text: q, cat }));
+  });
+  return all;
+}
+
+function buildQuotesGrid() {
+  const grid = document.getElementById('quotesGrid');
+  let quotes = currentCategory === 'all' ? getAllQuotes() : (QUOTES[currentCategory] || []).map(q => ({ text: q, cat: currentCategory }));
+
+  if (searchQuery) {
+    quotes = quotes.filter(q => q.text.toLowerCase().includes(searchQuery.toLowerCase()));
+  }
+
+  document.getElementById('quoteCount').textContent = quotes.length;
+
+  if (quotes.length === 0) {
+    grid.innerHTML = `<div class="no-results"><span class="emoji">🔍</span><p>No quotes found. Try a different keyword.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = quotes.map((q, i) => buildQuoteCard(q.text, q.cat, i)).join('');
+  grid.querySelectorAll('[data-action]').forEach(btn => btn.addEventListener('click', handleQuoteAction));
+}
+
+function buildQuoteCard(text, cat, index) {
+  const catInfo = CATEGORIES.find(c => c.key === cat) || { emoji: '✦', label: cat };
+  const isFav = favorites.includes(text);
+  const delay = Math.min(index * 0.04, 0.5);
+  return `<div class="quote-card cat-${cat}" style="animation-delay:${delay}s">
+    <div class="quote-cat-tag">${catInfo.emoji} ${catInfo.label}</div>
+    <div class="quote-text">${text}</div>
+    <div class="quote-actions">
+      <button class="action-btn copy-btn" data-action="copy" data-quote="${escHtml(text)}">📋 Copy</button>
+      <button class="action-btn fav-btn ${isFav ? 'saved' : ''}" data-action="fav" data-quote="${escHtml(text)}">${isFav ? '❤️ Saved' : '🤍 Save'}</button>
+      <button class="action-btn wa-btn" data-action="wa" data-quote="${escHtml(text)}">📲 WhatsApp</button>
+    </div>
+  </div>`;
+}
+
+function handleQuoteAction(e) {
+  const btn = e.currentTarget;
+  const action = btn.dataset.action;
+  const quote = btn.dataset.quote;
+  if (action === 'copy') { copyText(quote); showToast('✅ Quote copied!'); }
+  if (action === 'fav') { toggleFav(quote, btn); }
+  if (action === 'wa') { shareWhatsApp(quote); }
+}
+
+function toggleFav(quote, btn) {
+  if (favorites.includes(quote)) {
+    favorites = favorites.filter(q => q !== quote);
+    btn.classList.remove('saved');
+    btn.innerHTML = '🤍 Save';
+    showToast('Removed from favorites');
+  } else {
+    favorites.push(quote);
+    btn.classList.add('saved');
+    btn.innerHTML = '❤️ Saved';
+    showToast('❤️ Added to favorites!');
+  }
+  localStorage.setItem('qn_favorites', JSON.stringify(favorites));
+  document.getElementById('favCount').textContent = favorites.length;
+}
+
+// ================================================================
+//  SEARCH
+// ================================================================
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value.trim();
+  searchClear.classList.toggle('visible', searchQuery.length > 0);
+  buildQuotesGrid();
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  searchClear.classList.remove('visible');
+  buildQuotesGrid();
+});
+
+// ================================================================
+//  RANDOM QUOTE
+// ================================================================
+document.getElementById('randomBtn').addEventListener('click', () => {
+  const all = getAllQuotes();
+  const q = all[Math.floor(Math.random() * all.length)];
+  const grid = document.getElementById('quotesGrid');
+  const catInfo = CATEGORIES.find(c => c.key === q.cat) || { emoji: '✦', label: q.cat };
+  grid.innerHTML = `<div class="quote-card cat-${q.cat}" style="grid-column:1/-1;max-width:600px;margin:0 auto;">
+    <div class="quote-cat-tag">${catInfo.emoji} ${catInfo.label}</div>
+    <div class="quote-text" style="font-size:1.2rem;">${q.text}</div>
+    <div class="quote-actions">
+      <button class="action-btn copy-btn" data-action="copy" data-quote="${escHtml(q.text)}">📋 Copy</button>
+      <button class="action-btn fav-btn ${favorites.includes(q.text)?'saved':''}" data-action="fav" data-quote="${escHtml(q.text)}">${favorites.includes(q.text)?'❤️ Saved':'🤍 Save'}</button>
+      <button class="action-btn wa-btn" data-action="wa" data-quote="${escHtml(q.text)}">📲 WhatsApp</button>
+    </div>
+  </div>`;
+  document.getElementById('quoteCount').textContent = '1 (random)';
+  grid.querySelectorAll('[data-action]').forEach(btn => btn.addEventListener('click', handleQuoteAction));
+  showToast('🎲 Random quote!');
+});
+
+document.getElementById('clearFilterBtn').addEventListener('click', () => {
+  currentCategory = 'all';
+  searchQuery = '';
+  searchInput.value = '';
+  searchClear.classList.remove('visible');
+  document.querySelectorAll('.category-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  buildQuotesGrid();
+});
+
+// ================================================================
+//  CAPTION GENERATOR
+// ================================================================
+document.getElementById('generateCaption').addEventListener('click', generateCaption);
+function generateCaption() {
+  const cat = document.getElementById('captionCategory').value;
+  const style = document.getElementById('captionStyle').value;
+  if (!cat) { showToast('⚠️ Please select a category'); return; }
+  let pool;
+  if (Array.isArray(CAPTIONS[cat])) {
+    pool = CAPTIONS[cat];
+  } else {
+    pool = CAPTIONS[cat][style] || CAPTIONS[cat]['short'] || [];
+  }
+  if (!pool.length) { showToast('No captions for this combo yet!'); return; }
+  const cap = pool[Math.floor(Math.random() * pool.length)];
+  const tags = HASHTAGS[cat] || '';
+  document.getElementById('captionOutput').textContent = cap;
+  document.getElementById('captionHashtags').textContent = tags;
+  showToast('✨ Caption generated!');
+}
+
+document.getElementById('copyCaption').addEventListener('click', () => {
+  const t = document.getElementById('captionOutput').textContent;
+  if (!t || t.startsWith('Select')) { showToast('Generate a caption first!'); return; }
+  copyText(t);
+  showToast('📋 Caption copied!');
+});
+
+document.getElementById('copyWithHashtags').addEventListener('click', () => {
+  const cap = document.getElementById('captionOutput').textContent;
+  const tags = document.getElementById('captionHashtags').textContent;
+  if (!cap || cap.startsWith('Select')) { showToast('Generate a caption first!'); return; }
+  copyText(cap + '\n.\n.\n.\n' + tags);
+  showToast('🔖 Copied with hashtags!');
+});
+
+// ================================================================
+//  GALLERY
+// ================================================================
+function buildGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = GALLERY.map(g => `
+    <div class="gallery-item">
+      <div class="gallery-placeholder" style="background:${g.gradient};">
+        <span class="big-emoji">${g.emoji}</span>
+        <span style="color:rgba(255,255,255,0.9);font-weight:600;">${g.label}</span>
+      </div>
+      <div class="gallery-overlay">${g.label} ✦ QuoteNest</div>
+    </div>
+  `).join('');
+}
+
+// ================================================================
+//  VIDEOS
+// ================================================================
+function buildVideos() {
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = VIDEOS.map(v => `
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/${v.id}" 
+        title="${v.title}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen loading="lazy"></iframe>
+      <div class="video-info">
+        <div class="video-title">${v.title}</div>
+        <div class="video-sub">${v.sub}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ================================================================
+//  MEDIA TABS
+// ================================================================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.media-tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ================================================================
+//  FAVORITES
+// ================================================================
+function buildFavs() {
+  const grid = document.getElementById('favsGrid');
+  document.getElementById('favCount').textContent = favorites.length;
+  if (!favorites.length) {
+    grid.innerHTML = `<div class="fav-empty" style="grid-column:1/-1">
+      <span class="big-emoji">🤍</span>
+      <p style="font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:var(--text-muted);">Your saved quotes will appear here</p>
+      <p style="margin-top:8px;font-size:0.875rem;color:var(--text-muted);">Hit the save button on any quote to add it.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = favorites.map((q, i) => {
+    const catKey = Object.entries(QUOTES).find(([k,v]) => v.includes(q))?.[0] || 'attitude';
+    return buildQuoteCard(q, catKey, i);
+  }).join('');
+  grid.querySelectorAll('[data-action]').forEach(btn => btn.addEventListener('click', (e) => {
+    handleQuoteAction(e);
+    buildFavs();
+  }));
+}
+
+document.getElementById('clearFavsBtn').addEventListener('click', () => {
+  if (!favorites.length) return;
+  if (confirm('Clear all saved quotes?')) {
+    favorites = [];
+    localStorage.removeItem('qn_favorites');
+    buildFavs();
+    showToast('🗑️ Cleared all favorites');
+  }
+});
+
+// ================================================================
+//  DAILY QUOTE MODAL
+// ================================================================
+function showDailyQuote() {
+  const today = new Date().toDateString();
+  const lastShown = localStorage.getItem('qn_daily_date');
+  if (lastShown === today) return;
+  const all = getAllQuotes();
+  const seed = new Date().getDate() + new Date().getMonth() * 31;
+  const q = all[seed % all.length];
+  document.getElementById('modalQuote').textContent = q.text;
+  document.getElementById('modalDate').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  document.getElementById('dailyModal').classList.remove('hidden');
+  localStorage.setItem('qn_daily_date', today);
+
+  document.getElementById('modalCopy').onclick = () => { copyText(q.text); showToast('📋 Copied!'); };
+  document.getElementById('modalShare').onclick = () => shareWhatsApp(q.text);
+}
+
+document.getElementById('modalClose').addEventListener('click', () => {
+  document.getElementById('dailyModal').classList.add('hidden');
+});
+document.getElementById('dailyModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('dailyModal')) document.getElementById('dailyModal').classList.add('hidden');
+});
+
+// ================================================================
+//  THEME TOGGLE
+// ================================================================
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeToggle.textContent = isDark ? '🌙' : '☀️';
+});
+
+// ================================================================
+//  HAMBURGER
+// ================================================================
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+// ================================================================
+//  NAVIGATION LINKS
+// ================================================================
+function setupEventListeners() {
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      navigateTo(a.dataset.page);
+    });
+  });
+}
+
+// ================================================================
+//  UTILITIES
+// ================================================================
+function copyText(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+function shareWhatsApp(text) {
+  const encoded = encodeURIComponent('"' + text + '" — via QuoteNest by Praveer Tarudkar');
+  window.open('https://wa.me/?text=' + encoded, '_blank');
+}
+
+function showToast(msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 2900);
+}
+
+function escHtml(str) {
+  return str.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+</script>
+</body>
+</html>
